@@ -1,0 +1,57 @@
+{
+ "order": {
+  "55": [
+   0,
+   2,
+   3,
+   1
+  ],
+  "58": [
+   0,
+   2,
+   3,
+   1
+  ],
+  "166": [
+   0,
+   2,
+   3,
+   1
+  ]
+ },
+ "text": {
+  "205": {
+   "anchors": [
+    "The applicant pays the committee"
+   ],
+   "steps": [
+    "The applicant goes to the window designated for the General Department for Business Operations Start Date Committees, on the ground floor, at Cairo ISC, or to the competent staff member at any ISC in any governorate, to submit the application, have the documents reviewed, and receive the payment authorization.",
+    "The applicant pays the committee service fee.",
+    "A decree forming the committee is issued.",
+    "The committee carries out its duties and releases its report.",
+    "The business operations/production start date certificate is issued in one original sent directly to the competent tax office. A certified copy of the certificate is handed over to the investor (or his/her representative) against his/her signature acknowledging receipt of that copy."
+   ]
+  },
+  "208": {
+   "anchors": [
+    "The applicant pays the committee"
+   ],
+   "steps": [
+    "The applicant goes to the window designated for the General Department for Business Operations Start Date Committees, on the ground floor, at Cairo ISC, or to the competent staff member at any ISC in any governorate, to submit the application, have the documents reviewed, and receive the payment authorization.",
+    "The applicant pays the committee service fee.",
+    "A decree forming the committee is issued.",
+    "The committee carries out its duties and releases its report."
+   ]
+  },
+  "27": {
+   "anchors": [
+    "Select the service type and obtain a",
+    "Sign electronically the"
+   ],
+   "steps": [
+    "Select the service type and obtain a queue number. The documents will be reviewed, after which the company’s articles of incorporation will be issued and signed electronically, followed by payment of the applicable fees",
+    "Sign electronically the records required for notarizing your company’s articles of incorporation and receive the documents of the company"
+   ]
+  }
+ }
+}

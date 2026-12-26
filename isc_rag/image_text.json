@@ -1,0 +1,175 @@
+{
+ "785a4d30bda6277cf678d0c3848bbcda": {
+  "kind": "panel",
+  "place": "1st Floor",
+  "time": "1 Business Day",
+  "split": 0.5
+ },
+ "51eaa798685e1a87417db5e0188dc0f1": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": "During 24 Hours",
+  "split": 0.5
+ },
+ "3b822fedf23b57147349bf46be882b86": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": "The same day the application is duly submitted",
+  "split": 0.5
+ },
+ "489e3e3e6b7f232904898b3a9d7e1e5b": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": "2 Business Days",
+  "split": 0.5
+ },
+ "92c5daeb0c0b0956fa33c47a89f55265": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 0.24
+ },
+ "5b384d86aad779099a44a0a0e8b09ba0": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 0.23
+ },
+ "af1328f49fe1f4aea386a43860d19e5d": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 0.23
+ },
+ "1567c980ec678d3400212c0e3fb993fc": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 0.23
+ },
+ "d48a4443e9f736bfbfba168598bd664d": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 0.23
+ },
+ "e426ac9b2ca59d0c618ebd99444eca27": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 0.29
+ },
+ "3cb21e0e761bb8d0db67a4acafc04f48": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 0.38
+ },
+ "7d3f6a81e313b3c7a2172d5066a9eb0f": {
+  "kind": "panel",
+  "place": "2nd Floor",
+  "time": null,
+  "split": 1.0
+ },
+ "d0e8a693790ee7ec07e51aa6df65717e": {
+  "kind": "panel",
+  "place": "Ground Floor",
+  "time": null,
+  "split": 0.39
+ },
+ "07b7fcc1e44508f580ee93693e474317": {
+  "kind": "panel",
+  "place": "Ground Floor",
+  "time": null,
+  "split": 0.29
+ },
+ "c704a2a730c9db012079d2536caf4ebf": {
+  "kind": "panel",
+  "place": "Ground Floor",
+  "time": null,
+  "split": 0.29
+ },
+ "0e4c8e26d6dadf3cab9a92a9b8064499": {
+  "kind": "panel",
+  "place": null,
+  "time": null,
+  "split": 0
+ },
+ "1d42990435548b99cb83575cfb10b853": {
+  "kind": "panel",
+  "place": null,
+  "time": null,
+  "split": 0.29
+ },
+ "239dca14b74ed0c89b0f84751f971346": {
+  "kind": "panel",
+  "place": null,
+  "time": null,
+  "split": 0
+ },
+ "3a99c0b44432be3ebb575e2c2b8c6a54": {
+  "kind": "flow"
+ },
+ "44df340c8fb100038ddd63569986c39b": {
+  "kind": "flow"
+ },
+ "22966c734a1bf68dac4c2575ae15a549": {
+  "kind": "flow"
+ },
+ "34b91073e772418b71d602b7c5362f31": {
+  "kind": "flow"
+ },
+ "0d424f2f8f569b4f46464d722f75f21c": {
+  "kind": "flow"
+ },
+ "e71644c7ce60699fe24b6fce608b182b": {
+  "kind": "flow"
+ },
+ "821c3b01d276615a8cacdfd711303bbd": {
+  "kind": "flow"
+ },
+ "295890b52e08446f6f972b1f12c2ef00": {
+  "kind": "flow"
+ },
+ "010b1b97ecb2b12d25eb55100475bab4": {
+  "kind": "flow"
+ },
+ "794399d3d1b406e78266655e1e5385e5": {
+  "kind": "flow"
+ },
+ "478c2bdb8a456e3ed3bc6daca3906219": {
+  "kind": "flow"
+ },
+ "c791c2fe13155cc54ef7bde68ff2b29c": {
+  "kind": "flow"
+ },
+ "fd610da7aab3d38df1aeac332454b620": {
+  "kind": "flow"
+ },
+ "1bd5015b5e2f23d37acbb8cab479bd79": {
+  "kind": "flow"
+ },
+ "50f62e7a73bab29cd52a5d114f1b7c17": {
+  "kind": "flow"
+ },
+ "71bcfe74b83ebdac38f15565fa80542a": {
+  "kind": "flow"
+ },
+ "76c37da539a0a48702f4728bd38fc110": {
+  "kind": "flow"
+ },
+ "335b62101b6d9d0b9f6ee4c5d6f6f1b9": {
+  "kind": "flow"
+ },
+ "f5d568338c1a70c905d6d221f5283ad9": {
+  "kind": "flow"
+ },
+ "cd0d12e61d5b0938fe3c41958db3ad71": {
+  "kind": "text",
+  "text": "Premier Unit amenities: free Wi-Fi; café for ordering drinks; the daily issues of many newspapers in Arabic and English."
+ },
+ "7abbdd4fa1a6412b5e6a84fa7928c6da": {
+  "kind": "text",
+  "text": "Communicate with the ISC. Hotline: 16035. Social media: LinkedIn gafi-egypt; Facebook gafieg; Instagram gafi_egypt. Websites: www.investinegypt.gov.eg; The General Authority for Investment and Free Zones: www.gafi.gov.eg."
+ }
+}

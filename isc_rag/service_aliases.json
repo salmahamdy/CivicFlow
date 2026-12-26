@@ -1,0 +1,134 @@
+{
+  "I.A": {
+    "en": [
+      "LLC formation",
+      "establish an LLC",
+      "set up a limited liability company",
+      "register an LLC",
+      "JSC incorporation",
+      "establish a joint stock company",
+      "establish a partnership limited by shares"
+    ],
+    "ar": [
+      "تأسيس شركة ذات مسئولية محدودة",
+      "تأسيس شركة ذات مسؤولية محدودة",
+      "إنشاء شركة ذات مسؤولية محدودة",
+      "عايز أفتح شركة ذات مسئولية محدودة",
+      "تأسيس شركة مساهمة",
+      "عايز أفتح شركة مساهمة",
+      "تأسيس شركة توصية بالأسهم"
+    ]
+  },
+  "I.B": {
+    "en": [
+      "JSC incorporation",
+      "establish a joint stock company",
+      "SMC incorporation",
+      "establish a single member company",
+      "establish a one person company"
+    ],
+    "ar": [
+      "تأسيس شركة مساهمة",
+      "عايز أفتح شركة مساهمة",
+      "تأسيس شركة الشخص الواحد",
+      "عايز أفتح شركة شخص واحد"
+    ]
+  },
+  "I.C": {
+    "en": [
+      "establish a general partnership",
+      "establish a limited partnership",
+      "partnership formation"
+    ],
+    "ar": [
+      "تأسيس شركة تضامن",
+      "تأسيس شركة توصية بسيطة",
+      "عايز أفتح شركة تضامن"
+    ]
+  },
+  "I.D": {
+    "en": [
+      "establish a sole proprietorship",
+      "register as a sole trader"
+    ],
+    "ar": [
+      "تأسيس منشأة فردية",
+      "تأسيس مؤسسة فردية",
+      "عايز أفتح منشأة فردية"
+    ]
+  },
+  "I.E": {
+    "en": [
+      "SMC incorporation",
+      "establish a single member company",
+      "establish a one person company"
+    ],
+    "ar": [
+      "تأسيس شركة الشخص الواحد",
+      "إنشاء شركة الشخص الواحد",
+      "عايز أفتح شركة شخص واحد"
+    ]
+  },
+  "III.J": {
+    "en": [
+      "liquidate an LLC",
+      "liquidate a joint stock company"
+    ],
+    "ar": [
+      "تصفية شركة ذات مسئولية محدودة",
+      "تصفية شركة مساهمة"
+    ]
+  },
+  "III.L": {
+    "en": [
+      "close a sole proprietorship"
+    ],
+    "ar": [
+      "شطب منشأة فردية",
+      "غلق منشأة فردية"
+    ]
+  },
+  "V.E": {
+    "ar": [
+      "استقدام عمالة منزلية"
+    ]
+  },
+  "V.F": {
+    "ar": [
+      "إقامة سنة لعاملة منزلية"
+    ]
+  },
+  "V.G": {
+    "ar": [
+      "تجديد إقامة عاملة منزلية"
+    ]
+  },
+  "V.J": {
+    "ar": [
+      "تجديد ترخيص عمل أجنبي الشركات الخاضعة لأحكام قانون الاستثمار"
+    ]
+  },
+  "V.P": {
+    "ar": [
+      "تسجيل مكتب تمثيل"
+    ]
+  },
+  "VI.A": {
+    "ar": [
+      "نشر تأسيس الشركات في صحيفة الاستثمار"
+    ]
+  },
+  "VII.A": {
+    "ar": [
+      "تخصيص الأراضي والعقارات"
+    ]
+  },
+  "X": {
+    "en": [
+      "food truck licence"
+    ],
+    "ar": [
+      "رخصة عربة طعام"
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+pymupdf>=1.26
+qdrant-client>=1.14
+fastembed>=0.7
+pydantic>=2.7
