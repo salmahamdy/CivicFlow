@@ -249,3 +249,46 @@ def test_routing_with_the_model():
             (wrong if got.services else asked).append((text, want, codes(got) or got.status.value))
     print(f"\n{right}/{len(ROUTES)} as expected; asked or declined instead: {asked}; wrong: {wrong}")
     assert not wrong
+
+
+# ---------------------------------------------------------------- replies to the router's own questions
+@pytest.mark.parametrize("text", [t for t, want in ROUTES if want == ""] + ["change the legal form of my company", "amend my company"])
+def test_every_offered_option_leads_to_an_answer(router, text):
+    """Follow each option until there is evidence: no option may loop or lead nowhere."""
+    first = router.retrieve(text)
+    if not first.clarifications[0].options:
+        return
+    field = {"legal_structure": "legal_structure", "governing_law": "governing_law"}
+    todo = [(first, rt.Answers(), 0)]
+    while todo:
+        r, answers, depth = todo.pop()
+        assert depth < 4, f"{text}: still asking after {depth} answers"
+        for c in r.clarifications[:1]:
+            for o in c.options:
+                new = {field[c.reason]: o.value} if c.reason in field else {"service_codes": [*answers.service_codes, o.value]}
+                nxt = answers.model_copy(update=new)
+                got = router.retrieve(text, answers=nxt)
+                if got.clarifications:
+                    todo.append((got, nxt, depth + 1))
+                else:
+                    assert got.status is Status.ANSWERED and any(s.evidence for s in got.services), (text, o.value)
+                    if c.reason in field:
+                        assert set(codes(got)) <= set(o.service_codes), (text, o.value)
+
+
+def test_an_answer_gives_the_same_result_as_the_full_question(router):
+    a = router.retrieve("عايز افتح شركة محتاج ورق ايه", answers=rt.Answers(legal_structure="limited_liability_company"))
+    b = router.retrieve("عايز افتح شركة ذات مسئولية محدودة محتاج ورق ايه")
+    assert codes(a) == codes(b) == ["I.A"] and [ids(s) for s in a.services] == [ids(s) for s in b.services]
+    assert any(c.includes_requested is False for s in a.services for e in s.evidence for c in e.conditions)
+
+
+def test_a_service_that_was_not_offered_is_ignored(router):
+    r = router.retrieve(LLC_DOCS, answers=rt.Answers(service_codes=["VII.A"]))
+    assert codes(r) == ["I.A"] and r.services[0].selected_by == "rules"
+    assert router.retrieve("ratify minutes", answers=rt.Answers(service_codes=["VII.A"])).status is Status.CLARIFY
+
+
+def test_content_can_be_changed_in_a_follow_up(router):
+    r = router.retrieve(LLC_DOCS, answers=rt.Answers(content_types=["fees"]))
+    assert codes(r) == ["I.A"] and {e.content_type for e in r.services[0].evidence} == {"fees"}

@@ -21,6 +21,38 @@ User Request → [Orchestrator] → [Researcher] → [Form Filler] → [Validato
 
 ---
 
+## Ask the GAFI guide
+
+The **Ask the guide** tab answers questions about investor services in English, Modern Standard Arabic and Egyptian Arabic.
+
+```
+Message → [Interpret] → [Retrieve] → [Present evidence | Ask back | Decline]
+```
+
+- Documents, steps and fees are shown in the guide's own words, with page numbers. Lines for other company types are marked.
+- If the company type or law changes the answer, it asks, then completes the original question with your reply.
+- A checklist is split into what everybody needs, what only some situations need, and what is for other company types. No line is removed.
+- Follow-ups such as "and the fees?" or "so what exactly do I need?" keep the subject. Conversations are kept in memory until the server restarts.
+- A language model can add a short summary. Each point covers one item of the guide. It is dropped if
+  that item does not contain its numbers, or has a condition the point does not mention.
+  This does not catch every mistake, so the guide text stays the reference.
+
+Build the index once (see `isc_rag/README.md`), then choose who writes the summary:
+
+| `CIVICFLOW_LLM` | Effect |
+|---|---|
+| `ollama` (default) | Local model, slower on a CPU |
+| `groq` | Hosted model; also helps read unusual questions. Needs `GROQ_API_KEY`. The question and the evidence leave your computer |
+| `none` | Guide text only |
+
+API: `POST /api/ask` with `message` or `choice`, plus `session_id` after the first turn; `POST /api/ask/summary` with `session_id` and `turn`.
+
+Tests: `cd backend && python -m pytest test_guide_agent.py`
+
+The **Register a business** tab still uses the small demonstration knowledge base and a mock submission.
+
+---
+
 ## Stack
 
 | Layer    | Tech                        |
@@ -30,7 +62,7 @@ User Request → [Orchestrator] → [Researcher] → [Form Filler] → [Validato
 | LLM      | Ollama (phi3.5, local)      |
 | Frontend | Vanilla HTML/CSS/JS         |
 
-No databases. No Docker needed. No cloud dependencies.
+The guide index is an on-disk Qdrant folder. No Docker needed, and no cloud service unless you choose Groq.
 
 ---
 
@@ -71,7 +103,9 @@ Open [http://localhost:8000](http://localhost:8000)
 civicflow/
 ├── backend/
 │   ├── main.py       # FastAPI routes
-│   └── agent.py      # LangGraph agent + session helpers
+│   ├── agent.py      # LangGraph registration agent + session helpers
+│   └── guide_agent.py  # LangGraph conversation over the GAFI guide
+├── isc_rag/          # Guide pipeline, search and router
 ├── frontend/
 │   └── index.html    # Single-file UI
 ├── requirements.txt

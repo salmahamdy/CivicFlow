@@ -136,7 +136,7 @@ class ServiceEvidence(BaseModel):
     service_title: str
     title_ar: str | None
     legal_structures: list[LegalStructure]
-    selected_by: Literal["rules", "search_agreement"]
+    selected_by: Literal["rules", "search_agreement", "user"]
     complete: bool                               # every part of the requested content is present
     no_separate_section: list[ContentType]              # requested, but not printed as a section of its own
     listed_under: list[str]                      # services above that already hold evidence shared with this one
@@ -166,6 +166,15 @@ class RetrievalResult(BaseModel):
     notices: list[str] = []
 
 
+class Answers(BaseModel):
+    """What the user said in reply to a clarification, or in a follow-up. It completes the original question."""
+    model_config = ConfigDict(extra="forbid")
+    legal_structure: LegalStructure | None = None
+    governing_law: qu.Law | None = None
+    service_codes: list[str] = []                # used only where the router offered these services as options
+    content_types: list[ContentType] = []
+
+
 class RouterError(RuntimeError):
     """The indexes, the catalog and the routing table do not agree."""
 
@@ -179,7 +188,7 @@ class _Request(BaseModel):
 
 class _Decision(BaseModel):
     codes: list[str] = []
-    by: Literal["rules", "search_agreement"] = "rules"
+    by: Literal["rules", "search_agreement", "user"] = "rules"
     clarification: Clarification | None = None
 
 
@@ -240,10 +249,12 @@ class Router:
                 raise RouterError(f"{name} does not exist; run: python {build} build")
 
     # ------------------------------------------------------------ public entry point
-    def retrieve(self, query: str, k: int = 8) -> RetrievalResult:
+    def retrieve(self, query: str, k: int = 8, answers: Answers | None = None) -> RetrievalResult:
         """All matching chunks when the question names what it wants (documents, fees, steps, time);
-        otherwise the k most relevant chunks of the chosen services."""
+        otherwise the k most relevant chunks of the chosen services. `answers` holds the user's replies so far."""
         u = qu.understand(query, self.llm)
+        if answers:
+            u = with_answers(u, answers)
         search = _CachedQueries(self.embedder)
         norm = qu.normalize(query)
         if PREMIER.search(norm) and Intent.PUBLISH not in u.intents:
@@ -258,6 +269,8 @@ class Router:
             if decision is None:
                 return RetrievalResult(status=Status.OUT_OF_SCOPE, understanding=u)
             decisions = [decision]
+        if answers and answers.service_codes:
+            decisions = [self._picked(d, answers.service_codes) for d in decisions]
 
         chosen: dict[str, str] = {}
         for d in decisions:
@@ -272,6 +285,13 @@ class Router:
         everything = [e for s in services for e in s.evidence] + info
         return RetrievalResult(status=status, understanding=u, services=services, clarifications=clarifications,
                                guide_information=info, notices=self._notices(u, everything))
+
+    @staticmethod
+    def _picked(d: _Decision, picked: list[str]) -> _Decision:
+        """Accept the user's choice only among the services that were offered."""
+        offered = [c for o in d.clarification.options for c in o.service_codes] if d.clarification else []
+        codes = [c for c in picked if c in offered]
+        return _Decision(codes=codes, by="user") if codes else d
 
     # ------------------------------------------------------------ stage 1: services
     def _requests(self, u: QueryUnderstanding, norm: str) -> list[_Request]:
@@ -533,6 +553,18 @@ class Router:
         elif any(e.conditions for e in evidence):
             out.append("Some lines apply only to certain legal structures. Keep that condition when quoting them.")
         return out
+
+
+def with_answers(u: QueryUnderstanding, a: Answers) -> QueryUnderstanding:
+    """The same understanding, completed or corrected by what the user replied."""
+    structures = [a.legal_structure] if a.legal_structure else u.legal_structures
+    law = a.governing_law or u.governing_law
+    norm = qu.normalize(u.original_query)
+    return u.model_copy(update=dict(
+        legal_structures=structures, legal_structure=a.legal_structure or u.legal_structure, governing_law=law,
+        content_types=a.content_types or u.content_types,
+        normalized_query=qu._normalized_query(norm, u.intents, structures, law, u.is_renewal),
+        missing_information=qu._missing(norm, u.intents, structures, law)))
 
 
 def structure_conditions(text: str, requested: list[str]) -> list[Condition]:

@@ -281,6 +281,62 @@
 
     .hidden { display: none !important; }
 
+    .container { width: 100%; }
+    .input-row textarea { min-width: 0; }
+    @media (max-width: 520px) {
+      header { padding: 18px 24px; }
+      .input-panel { padding: 20px 16px; }
+      .answer { padding: 16px; }
+    }
+
+    /* ── Tabs ──────────────────────────────────── */
+    .tabs { display: flex; gap: 8px; margin-bottom: 36px; border-bottom: 1.5px solid var(--border); }
+    .tab {
+      background: none; border: none; border-bottom: 3px solid transparent; cursor: pointer;
+      font-family: var(--sans); font-weight: 700; font-size: 0.95rem; color: var(--muted);
+      padding: 10px 14px; margin-bottom: -1.5px;
+    }
+    .tab[aria-selected="true"] { color: var(--civic); border-bottom-color: var(--civic); }
+    .tab:focus-visible, .option:focus-visible { outline: 2px solid var(--success); outline-offset: 2px; }
+
+    /* ── Guide conversation ────────────────────── */
+    #chat { display: flex; flex-direction: column; gap: 16px; margin-bottom: 20px; }
+    .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+    .option {
+      background: white; color: var(--civic); border: 1.5px solid var(--civic); border-radius: var(--radius);
+      font-family: var(--sans); font-weight: 600; font-size: 0.88rem; padding: 10px 14px; cursor: pointer; text-align: start;
+    }
+    .option:hover:not(:disabled) { background: var(--cream); }
+    .option:disabled { opacity: 0.5; cursor: default; }
+    .options { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+    .said { align-self: flex-end; max-width: 80%; background: var(--civic); color: white; padding: 12px 16px; border-radius: var(--radius); overflow-wrap: anywhere; }
+    .answer { background: white; border: 1.5px solid var(--border); border-radius: var(--radius); padding: 20px 22px; line-height: 1.6; overflow-wrap: anywhere; }
+    .answer .about { color: var(--muted); font-size: 0.85rem; margin-bottom: 6px; }
+    .answer h3 { font-size: 1.05rem; color: var(--civic); margin: 20px 0 6px; line-height: 1.35; }
+    .answer h4 { font-size: 0.92rem; margin: 14px 0 4px; }
+    .answer .pages { font-weight: 400; color: var(--muted); font-size: 0.82rem; }
+    .answer .tag { font-size: 0.75rem; font-weight: 600; border-radius: var(--radius); padding: 2px 7px; margin-inline-start: 6px; background: var(--cream); color: var(--muted); }
+    .answer .tag.full { background: #e8f5ee; color: var(--success); }
+    .guide-text { font-size: 0.92rem; }
+    .guide-text p { margin-bottom: 4px; white-space: pre-wrap; }
+    .guide-text .not-for { color: var(--muted); }
+    .guide-text .not-for-tag { color: var(--danger); font-size: 0.8rem; font-weight: 600; margin-inline-start: 6px; }
+    .summary { background: #f9fce8; border: 1px solid #c5e050; border-radius: var(--radius); padding: 14px 18px; margin: 14px 0 4px; }
+    .block { margin-top: 12px; border-top: 1px solid var(--border); padding-top: 10px; }
+    .block > summary { font-weight: 700; cursor: pointer; }
+    .item { margin: 10px 0; }
+    .item > summary { cursor: pointer; }
+    .item > summary p { display: inline; }
+    .item p + p { padding-inline-start: 18px; }
+    .guide-text .fee-name { font-weight: 600; padding: 0; }
+    .guide-text .fee { padding-inline-start: 18px; }
+    .summary ol { padding-inline-start: 24px; }
+    .summary .pages { white-space: nowrap; }
+    .summary ul { padding-inline-start: 20px; }
+    .summary .fine, .answer .fine { color: var(--muted); font-size: 0.82rem; margin-top: 8px; }
+    .answer .fine a { color: inherit; }
+    .answer.error { border-color: var(--danger); }
+
     /* ── Reset ─────────────────────────────────── */
     #reset-btn {
       margin-top: 8px;
@@ -305,6 +361,30 @@
 </header>
 
 <div class="container">
+
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tab-ask" aria-controls="ask-view" aria-selected="true" onclick="showView('ask')">Ask the guide</button>
+    <button class="tab" role="tab" id="tab-register" aria-controls="register-view" aria-selected="false" onclick="showView('register')">Register a business</button>
+  </div>
+
+  <section id="ask-view" role="tabpanel" aria-labelledby="tab-ask">
+    <div class="hero">
+      <h1>Ask about investor services</h1>
+      <p>Documents, steps and fees from the official GAFI guide, with page numbers. English or Arabic.</p>
+    </div>
+    <div class="examples" id="examples"></div>
+    <div id="chat" aria-live="polite"></div>
+    <div class="input-panel">
+      <label for="ask-input">Your question</label>
+      <div class="input-row">
+        <textarea id="ask-input" dir="auto" rows="2" maxlength="1000" placeholder="e.g. What documents do I need to establish an LLC?"></textarea>
+        <button class="btn btn-primary" id="ask-btn" onclick="askGuide()">Ask</button>
+      </div>
+    </div>
+    <button id="new-chat" class="option hidden" onclick="newChat()">New conversation</button>
+  </section>
+
+  <section id="register-view" class="hidden" role="tabpanel" aria-labelledby="tab-register">
 
   <div class="hero">
     <h1>Register your<br><span>business</span>, the smart way.</h1>
@@ -332,6 +412,8 @@
 
   <div id="result-banner"></div>
   <button id="reset-btn" class="hidden" onclick="resetFlow()">↩ Start over</button>
+
+  </section>
 
 </div>
 
@@ -482,6 +564,228 @@
     currentSession = null;
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+
+  // ── Ask the guide ─────────────────────────────
+  const chatEl = document.getElementById('chat');
+  const askInput = document.getElementById('ask-input');
+  const askBtn = document.getElementById('ask-btn');
+  const newChatBtn = document.getElementById('new-chat');
+  const examplesEl = document.getElementById('examples');
+  let guideSession = null;
+  let chatNumber = 0;                               // replies to an earlier conversation are ignored
+
+  const WORDS = {
+    en: { about: 'About', page: 'p.', part: 'part', complete: 'Complete list', partial: 'Most relevant parts', special: 'Special cases only',
+          notFor: 'Not for', shared: 'Shared text is shown above, under', noSection: 'The guide has no separate section for',
+          summary: 'Highlights', working: 'Writing the highlights…', reading: 'Reading the guide…',
+          basics: 'What you need', situations: 'Only if this is your situation', otherType: 'For other company types',
+          missing: n => `${n} required item${n > 1 ? 's are' : ' is'} not summarized here. See the list below.`,
+          checkedBasics: 'Written by a language model. Special situations are listed below. Rely on the guide text.',
+          checked: 'Written by a language model, and not the full list. Rely on the guide text below.', source: 'Source', version: 'version of' },
+    ar: { about: 'عن', page: 'ص', part: 'جزء', complete: 'القائمة كاملة', partial: 'أهم الأجزاء', special: 'حالات خاصة فقط',
+          notFor: 'لا ينطبق على', shared: 'النص المشترك معروض أعلاه ضمن', noSection: 'لا يوجد في الدليل قسم مستقل لـ',
+          summary: 'أبرز النقاط', working: 'جارٍ كتابة أبرز النقاط…', reading: 'جارٍ البحث في الدليل…',
+          basics: 'المطلوب منك', situations: 'مطلوب فقط إذا كانت هذه حالتك', otherType: 'بنود تخص أنواع شركات أخرى',
+          missing: n => `لم يشمل الملخص بنوداً مطلوبة، وعددها ${n}. راجع القائمة أدناه.`,
+          checkedBasics: 'كتبه نموذج لغوي. الحالات الخاصة موضحة أدناه. اعتمد على نص الدليل.',
+          checked: 'كتبها نموذج لغوي، وليست القائمة كاملة. اعتمد على نص الدليل أدناه.', source: 'المصدر', version: 'إصدار' },
+  };
+
+  function showView(name) {
+    for (const v of ['ask', 'register']) {
+      document.getElementById(`${v}-view`).classList.toggle('hidden', v !== name);
+      document.getElementById(`tab-${v}`).setAttribute('aria-selected', String(v === name));
+    }
+  }
+
+  // Text always goes in through textContent, so nothing typed or retrieved can become HTML.
+  function el(tag, cls, text, parent) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined) node.textContent = text;
+    if (parent) parent.appendChild(node);
+    return node;
+  }
+
+  async function post(url, body) {
+    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) throw new Error(typeof data.detail === 'string' ? data.detail : `The server returned an error (${res.status}).`);
+    return data;
+  }
+
+  function setBusy(busy) {
+    askBtn.disabled = busy;
+    askInput.disabled = busy;
+  }
+
+  async function askGuide(choice, label) {
+    const message = choice === undefined ? askInput.value.trim() : '';
+    if (choice === undefined && !message) return;
+    const mine = chatNumber;
+    chatEl.querySelectorAll('.option').forEach(b => b.disabled = true);
+    examplesEl.classList.add('hidden');
+    newChatBtn.classList.remove('hidden');
+    el('div', 'said', label || message, chatEl).dir = 'auto';
+    askInput.value = '';
+    setBusy(true);
+    const card = el('div', 'answer', undefined, chatEl);
+    const arabic = /[\u0621-\u064a]/.test(label || message);
+    card.dir = arabic ? 'rtl' : 'ltr';
+    el('span', 'loader', undefined, card);
+    el('span', '', WORDS[arabic ? 'ar' : 'en'].reading, card);
+    card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    try {
+      const data = await post('/api/ask', choice === undefined ? { session_id: guideSession, message } : { session_id: guideSession, choice });
+      if (mine !== chatNumber) return;
+      guideSession = data.session_id;
+      showAnswer(card, data);
+    } catch (err) {
+      if (mine !== chatNumber) return;
+      card.className = 'answer error';
+      card.dir = 'ltr';
+      card.textContent = err.message;
+      if (choice === undefined) askInput.value = message;
+    } finally {
+      if (mine === chatNumber) { setBusy(false); askInput.focus({ preventScroll: true }); }
+    }
+  }
+
+  function showAnswer(card, data) {
+    const t = WORDS[data.arabic ? 'ar' : 'en'];
+    card.textContent = '';
+    card.dir = data.arabic ? 'rtl' : 'ltr';
+    if (data.about) el('div', 'about', `${t.about}: ${data.about}`, card).dir = 'auto';
+    el('p', '', data.message, card);
+    const summaryAt = el('div', '', undefined, card);
+
+    for (const s of data.services) {
+      const h = el('h3', '', s.title, card);
+      h.dir = 'auto';
+      if (s.sections.length) el('span', `tag${s.complete ? ' full' : ''}`, s.complete ? t.complete : t.partial, h);
+      if (s.shared_with.length) el('p', 'fine', `${t.shared} ${s.shared_with.join(', ')}`, card);
+      if (s.no_separate_section.length) el('p', 'fine', `${t.noSection}: ${s.no_separate_section.join('، ')}`, card);
+      const first = s.checklists.some(b => b.content_type === 'requirements') ? 'requirements' : (s.checklists[0] || {}).content_type;
+      s.checklists.forEach(b => addChecklist(card, b, s.checklists.length < 3 || b.content_type === first, t));
+    }
+    data.guide_information.forEach(x => addSection(card, x, t));
+
+    if (data.clarification) {
+      if (data.services.length) el('p', '', data.clarification.question, card).style.marginTop = '18px';
+      const row = el('div', 'options', undefined, card);
+      for (const o of data.clarification.options) {
+        const b = el('button', 'option', o.label, row);
+        b.dir = 'auto';
+        b.onclick = () => askGuide(o.value, o.label);
+      }
+    }
+    data.notices.forEach(n => el('p', 'fine', n, card));
+    if (data.source) {
+      const p = el('p', 'fine', `${t.source}: `, card);
+      const link = el('a', '', data.source.title, p);
+      if (/^https:\/\//.test(data.source.url)) { link.href = data.source.url; link.target = '_blank'; link.rel = 'noopener'; }
+      p.append(` (${t.version} ${data.source.version_date})`);
+    }
+    card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    if (data.services.length) addSummary(summaryAt, data, t);
+  }
+
+  // One list per kind of content: what everybody needs, then what depends on the situation, then lines for other company types.
+  function addChecklist(card, block, open, t) {
+    const box = el('details', 'block', undefined, card);
+    box.open = open;
+    const head = el('summary', '', block.label, box);
+    el('span', 'pages', `  ${t.page} ${block.pages.join(', ')}`, head);
+    const list = need => block.items.filter(i => i.need === need);
+    list('always').forEach(i => addLines(el('div', 'guide-text item', undefined, box), i.lines, t, block.content_type));
+    if (list('situation').length) {
+      el('h4', '', t.situations, box);
+      for (const i of list('situation')) {
+        const [first, ...rest] = i.lines;
+        const d = el(rest.length ? 'details' : 'div', 'guide-text item', undefined, box);
+        d.dir = 'auto';
+        addLines(rest.length ? el('summary', '', undefined, d) : d, [first], t);
+        addLines(d, rest, t);
+      }
+    }
+    if (list('other_type').length) {
+      const d = el('details', 'item', undefined, box);
+      el('summary', 'fine', `${t.otherType} (${list('other_type').length})`, d);
+      list('other_type').forEach(i => addLines(el('div', 'guide-text item', undefined, d), i.lines, t));
+    }
+  }
+
+  function addSection(card, x, t) {
+    const h = el('h4', '', x.label, card);
+    if (x.parts > 1) h.append(` (${t.part} ${x.part}/${x.parts})`);
+    el('span', 'pages', `  ${t.page} ${x.pages.join(', ')}`, h);
+    if (x.special_case) el('span', 'tag', t.special, h);
+    addLines(el('div', 'guide-text', undefined, card), x.lines, t);
+  }
+
+  function addLines(box, lines, t, type) {
+    box.dir = 'auto';
+    for (const line of lines) {
+      if (type === 'fees' && line.text.startsWith('- ') && !line.not_for && !line.partly_not_for.length) {
+        // A fee row is one long line; its columns are easier to read one under the other.
+        const [name, ...columns] = line.text.slice(2).split(/[:;] (?=(?:Payable|Methods|Fee|Amount)[^:;]{0,60}: )/);
+        el('p', 'fee-name', name, box);
+        columns.forEach(c => el('p', 'fee', c, box));
+        continue;
+      }
+      const p = el('p', line.not_for ? 'not-for' : '', undefined, box);
+      let rest = line.text;
+      for (const part of line.partly_not_for) {          // mark only the part that does not apply
+        const at = rest.indexOf(part.text);
+        if (at < 0) continue;
+        p.append(rest.slice(0, at));
+        el('span', 'not-for', part.text, p);
+        el('span', 'not-for-tag', `${t.notFor} ${part.not_for}`, p);
+        rest = rest.slice(at + part.text.length);
+      }
+      p.append(rest);
+      if (line.not_for) el('span', 'not-for-tag', `${t.notFor} ${line.not_for}`, p);
+    }
+  }
+
+  // The guide text is already on screen; the summary arrives when the model is ready, or not at all.
+  async function addSummary(place, data, t) {
+    const wait = el('p', 'fine', t.working, place);
+    let summary = { points: [] };
+    try { summary = await post('/api/ask/summary', { session_id: data.session_id, turn: data.turn }); } catch { /* optional */ }
+    wait.remove();
+    if (!summary.points.length) return;
+    const box = el('div', 'summary', undefined, place);
+    const whole = Number.isInteger(summary.missing);
+    el('strong', '', whole ? t.basics : t.summary, box);
+    const list = el(whole ? 'ol' : 'ul', '', undefined, box);
+    for (const point of summary.points) {
+      const li = el('li', '', point.text, list);
+      li.dir = 'auto';
+      el('span', 'pages', ` (${t.page} ${point.pages.join(', ')})`, li);
+    }
+    if (summary.missing) el('p', '', t.missing(summary.missing), box).style.fontWeight = '600';
+    el('p', 'fine', whole ? t.checkedBasics : t.checked, box);
+  }
+
+  function newChat() {
+    chatNumber++;
+    guideSession = null;
+    chatEl.textContent = '';
+    askInput.value = '';
+    examplesEl.classList.remove('hidden');
+    newChatBtn.classList.add('hidden');
+    setBusy(false);
+  }
+
+  for (const q of ['What documents are required to establish an LLC?', 'عايز أفتح شركة، محتاج ورق إيه؟', 'How do I renew a work permit for a foreign employee?']) {
+    const b = el('button', 'option', q, examplesEl);
+    b.dir = 'auto';
+    b.onclick = () => { askInput.value = q; askGuide(); };
+  }
+  askInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) { e.preventDefault(); askGuide(); }
+  });
 
   // Enter key submits
   inputEl.addEventListener('keydown', e => {
